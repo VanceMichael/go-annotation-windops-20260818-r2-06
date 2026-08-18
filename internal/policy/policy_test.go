@@ -82,6 +82,7 @@ func TestCampaignApprovalRequiresAllPrerequisites(t *testing.T) {
 func TestVesselReservationChecksDocuments(t *testing.T) {
 	ctx := baseline()
 	ctx.Status = "available"
+	check(t).allowed(EvaluateVesselCanBeReserved(ctx))
 	ctx.Flags["insurance_valid"] = false
 	checkDenied(t, "vessel_documents").denied(EvaluateVesselCanBeReserved(ctx))
 }
